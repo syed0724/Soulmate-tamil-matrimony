@@ -1,0 +1,194 @@
+<%- include('partials/header') %>
+
+<div class="page-wrapper">
+<div class="container">
+
+  <div class="view-profile-layout">
+
+    <!-- LEFT SIDEBAR -->
+    <div class="vp-sidebar">
+      <div class="vp-photo-box">
+        <% if (profile.photo && profile.photo !== 'default.png') { %>
+          <img src="/images/<%= profile.photo %>" alt="<%= profile.full_name %>"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+          <div class="default-avatar xl" style="display:none"><%= profile.gender === 'female' ? '👩' : '👨' %></div>
+        <% } else { %>
+          <div class="default-avatar xl"><%= profile.gender === 'female' ? '👩' : '👨' %></div>
+        <% } %>
+        <div class="vp-profile-id"><%= profile.profile_id %></div>
+      </div>
+
+      <!-- MATCH SCORE BOX -->
+      <% if (matchScore) { %>
+        <div class="match-score-box match-box-<%= matchScore >= 80 ? 'high' : matchScore >= 60 ? 'mid' : 'low' %>">
+          <div class="ms-title">Compatibility Score</div>
+          <div class="ms-circle">
+            <svg viewBox="0 0 100 100" width="110" height="110">
+              <circle cx="50" cy="50" r="42" fill="none" stroke="#eee" stroke-width="10"/>
+              <circle cx="50" cy="50" r="42" fill="none"
+                stroke="<%= matchScore >= 80 ? '#27ae60' : matchScore >= 60 ? '#f39c12' : '#e74c3c' %>"
+                stroke-width="10"
+                stroke-dasharray="<%= Math.round(matchScore * 2.64) %> 264"
+                stroke-dashoffset="66"
+                stroke-linecap="round"/>
+              <text x="50" y="55" text-anchor="middle" font-size="20" font-weight="bold"
+                fill="<%= matchScore >= 80 ? '#27ae60' : matchScore >= 60 ? '#f39c12' : '#e74c3c' %>">
+                <%= matchScore %>%
+              </text>
+            </svg>
+          </div>
+          <div class="ms-label">
+            <% if (matchScore >= 80) { %>🌟 Excellent Match!
+            <% } else if (matchScore >= 60) { %>👍 Good Match
+            <% } else { %>💫 Potential Match<% } %>
+          </div>
+          <div class="ms-factors">
+            <small>Based on religion, caste, age,<br/>horoscope & location</small>
+          </div>
+        </div>
+      <% } %>
+
+      <% if (user && user.id !== profile.user_id) { %>
+        <div class="vp-actions">
+          <button class="btn btn-primary w-full" id="interestBtn"
+            onclick="sendInterest(<%= profile.user_id %>)"
+            <%= interestStatus ? 'disabled' : '' %>>
+            <%= interestStatus === 'pending' ? '✓ Interest Sent' : interestStatus === 'accepted' ? '✓ Accepted' : '💌 Send Interest' %>
+          </button>
+          <button class="btn btn-outline w-full" id="shortlistBtn"
+            onclick="toggleShortlist(<%= profile.user_id %>, this)">
+            <%= isShortlisted ? '★ Shortlisted' : '☆ Add to Shortlist' %>
+          </button>
+        </div>
+      <% } else if (!user) { %>
+        <div class="vp-actions">
+          <a href="/auth/login" class="btn btn-primary w-full">Login to Send Interest</a>
+          <p style="text-align:center;font-size:0.8rem;color:#999;margin-top:0.5rem">Login to see match score</p>
+        </div>
+      <% } %>
+    </div>
+
+    <!-- MAIN DETAILS -->
+    <div class="vp-main">
+      <div class="vp-header">
+        <h1><%= profile.full_name %>
+          <% if (profile.profile_verified) { %>
+            <span class="verified-badge" title="Verified Profile">✓</span>
+          <% } %>
+          <% if (profile.is_premium) { %>
+            <span class="premium-badge">⭐ Premium</span>
+          <% } %>
+        </h1>
+        <p class="vp-sub"><%= profile.age %> yrs &bull; <%= profile.occupation || 'N/A' %> &bull; <%= profile.city %>, <%= profile.state %></p>
+      </div>
+
+      <% if (profile.about_me) { %>
+        <div class="vp-section">
+          <h3>About Me</h3>
+          <p class="vp-about"><%= profile.about_me %></p>
+        </div>
+      <% } %>
+
+      <div class="vp-section">
+        <h3>Personal Details</h3>
+        <div class="detail-grid">
+          <div class="detail-item"><span>Date of Birth</span><strong><%= profile.date_of_birth ? new Date(profile.date_of_birth).toLocaleDateString('en-IN') : 'N/A' %></strong></div>
+          <div class="detail-item"><span>Height</span><strong><%= profile.height || 'N/A' %></strong></div>
+          <div class="detail-item"><span>Weight</span><strong><%= profile.weight || 'N/A' %></strong></div>
+          <div class="detail-item"><span>Complexion</span><strong><%= profile.complexion || 'N/A' %></strong></div>
+          <div class="detail-item"><span>Blood Group</span><strong><%= profile.blood_group || 'N/A' %></strong></div>
+          <div class="detail-item"><span>Marital Status</span><strong><%= (profile.marital_status || '').replace('_',' ').replace(/\b\w/g,c=>c.toUpperCase()) %></strong></div>
+          <div class="detail-item"><span>Mother Tongue</span><strong>Tamil</strong></div>
+          <div class="detail-item"><span>Location</span><strong><%= profile.city %>, <%= profile.state %>, <%= profile.country %></strong></div>
+        </div>
+      </div>
+
+      <div class="vp-section">
+        <h3>Religion & Horoscope</h3>
+        <div class="detail-grid">
+          <div class="detail-item"><span>Religion</span><strong><%= profile.religion || 'N/A' %></strong></div>
+          <div class="detail-item"><span>Caste</span><strong><%= profile.caste || 'N/A' %></strong></div>
+          <div class="detail-item"><span>Sub Caste</span><strong><%= profile.sub_caste || 'N/A' %></strong></div>
+          <div class="detail-item"><span>Gothram</span><strong><%= profile.gothram || 'N/A' %></strong></div>
+          <div class="detail-item"><span>Star (Natchathiram)</span><strong><%= profile.star || 'N/A' %></strong></div>
+          <div class="detail-item"><span>Raasi</span><strong><%= profile.raasi || 'N/A' %></strong></div>
+          <div class="detail-item"><span>Dosham</span><strong><%= profile.dosham || 'No' %></strong></div>
+        </div>
+      </div>
+
+      <div class="vp-section">
+        <h3>Education & Career</h3>
+        <div class="detail-grid">
+          <div class="detail-item"><span>Education</span><strong><%= profile.education || 'N/A' %></strong></div>
+          <div class="detail-item"><span>Occupation</span><strong><%= profile.occupation || 'N/A' %></strong></div>
+          <div class="detail-item"><span>Company</span><strong><%= profile.company_name || 'N/A' %></strong></div>
+          <div class="detail-item"><span>Annual Income</span><strong><%= profile.annual_income || 'N/A' %></strong></div>
+          <div class="detail-item"><span>Work Location</span><strong><%= profile.work_location || 'N/A' %></strong></div>
+        </div>
+      </div>
+
+      <div class="vp-section">
+        <h3>Family Details</h3>
+        <div class="detail-grid">
+          <div class="detail-item"><span>Father</span><strong><%= profile.father_name || 'N/A' %></strong></div>
+          <div class="detail-item"><span>Father's Job</span><strong><%= profile.father_occupation || 'N/A' %></strong></div>
+          <div class="detail-item"><span>Mother</span><strong><%= profile.mother_name || 'N/A' %></strong></div>
+          <div class="detail-item"><span>Mother's Job</span><strong><%= profile.mother_occupation || 'N/A' %></strong></div>
+          <div class="detail-item"><span>Siblings</span><strong><%= profile.siblings || 'N/A' %></strong></div>
+          <div class="detail-item"><span>Family Type</span><strong><%= profile.family_type || 'N/A' %></strong></div>
+          <div class="detail-item"><span>Family Status</span><strong><%= profile.family_status || 'N/A' %></strong></div>
+          <div class="detail-item"><span>Native Place</span><strong><%= profile.native_place || 'N/A' %></strong></div>
+        </div>
+      </div>
+
+      <div class="vp-section">
+        <h3>Partner Preferences</h3>
+        <div class="detail-grid">
+          <div class="detail-item"><span>Age</span><strong><%= profile.pref_age_min %> – <%= profile.pref_age_max %> yrs</strong></div>
+          <div class="detail-item"><span>Education</span><strong><%= profile.pref_education || 'Any' %></strong></div>
+          <div class="detail-item"><span>Occupation</span><strong><%= profile.pref_occupation || 'Any' %></strong></div>
+          <div class="detail-item"><span>Location</span><strong><%= profile.pref_location || 'Any' %></strong></div>
+          <div class="detail-item"><span>Caste</span><strong><%= profile.pref_caste || 'Any' %></strong></div>
+        </div>
+      </div>
+
+      <% if (profile.hobbies) { %>
+        <div class="vp-section">
+          <h3>Hobbies & Interests</h3>
+          <div class="hobbies-tags">
+            <% profile.hobbies.split(',').forEach(h => { %>
+              <span class="hobby-tag"><%= h.trim() %></span>
+            <% }) %>
+          </div>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+async function sendInterest(receiverId) {
+  const btn = document.getElementById('interestBtn');
+  btn.disabled = true;
+  const res = await fetch('/interest/send', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ receiver_id: receiverId, message: '' })
+  });
+  const data = await res.json();
+  btn.textContent = data.success ? '✓ Interest Sent' : data.msg;
+  if (!data.success) btn.disabled = false;
+}
+async function toggleShortlist(profileUserId, btn) {
+  const res = await fetch('/profile/shortlist/toggle', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ profile_user_id: profileUserId })
+  });
+  const data = await res.json();
+  btn.textContent = data.status === 'added' ? '★ Shortlisted' : '☆ Add to Shortlist';
+}
+</script>
+
+<%- include('partials/footer') %>

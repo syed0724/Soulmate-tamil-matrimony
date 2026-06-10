@@ -1,0 +1,129 @@
+<%- include('../partials/header') %>
+
+<div class="page-wrapper">
+<div class="container" style="max-width:800px">
+
+  <div class="section-header">
+    <h1>📊 Profile <span class="text-grad">Strength</span></h1>
+    <p>A stronger profile gets more matches and visibility</p>
+  </div>
+
+  <!-- STRENGTH METER -->
+  <div class="strength-card">
+    <div class="strength-top">
+      <div class="strength-circle-wrap">
+        <svg viewBox="0 0 120 120" width="140" height="140">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#F3F4F6" stroke-width="10"/>
+          <circle cx="60" cy="60" r="50" fill="none"
+            stroke="<%= strength.percent >= 75 ? '#00C853' : strength.percent >= 55 ? '#FFB300' : '#EF4444' %>"
+            stroke-width="10"
+            stroke-dasharray="<%= Math.round(strength.percent * 3.14) %> 314"
+            stroke-dashoffset="78"
+            stroke-linecap="round"
+            transform="rotate(-90 60 60)"/>
+          <text x="60" y="55" text-anchor="middle" font-size="22" font-weight="700"
+            fill="<%= strength.percent >= 75 ? '#00C853' : strength.percent >= 55 ? '#FFB300' : '#EF4444' %>">
+            <%= strength.percent %>%
+          </text>
+          <text x="60" y="74" text-anchor="middle" font-size="11" fill="#9CA3AF"><%= strength.level %></text>
+        </svg>
+      </div>
+      <div class="strength-info">
+        <h2 class="strength-level" style="color:<%= strength.percent >= 75 ? '#00C853' : strength.percent >= 55 ? '#FFB300' : '#EF4444' %>">
+          <%= strength.level %> Profile
+        </h2>
+        <p class="strength-desc">
+          <% if (strength.percent >= 90) { %>
+            Your profile is excellent! You will get maximum visibility and matches.
+          <% } else if (strength.percent >= 75) { %>
+            Your profile is good! Complete a few more fields to reach Excellent.
+          <% } else if (strength.percent >= 55) { %>
+            Your profile is average. Add more details to attract better matches.
+          <% } else { %>
+            Your profile needs more information. Complete it to start getting matches.
+          <% } %>
+        </p>
+        <div class="strength-benefits">
+          <div class="benefit-item"><i class="fas fa-eye" style="color:var(--pink)"></i> <%= Math.round(strength.percent * 0.8) %>% more profile views</div>
+          <div class="benefit-item"><i class="fas fa-heart" style="color:var(--pink)"></i> <%= Math.round(strength.percent * 0.6) %>% more interests received</div>
+          <div class="benefit-item"><i class="fas fa-star" style="color:var(--gold)"></i> Higher in search results</div>
+        </div>
+        <a href="/profile/edit" class="btn btn-primary" style="margin-top:1rem">
+          <i class="fas fa-edit"></i> Complete Profile
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT TO COMPLETE -->
+  <% if (strength.missing.length > 0) { %>
+  <div class="strength-section">
+    <h3>🎯 Complete these to boost your score</h3>
+    <div class="strength-list">
+      <% strength.missing.forEach(item => { %>
+        <div class="strength-item miss-item">
+          <div class="si-left">
+            <i class="fas fa-circle-xmark" style="color:#EF4444"></i>
+            <span><%= item.label %></span>
+          </div>
+          <span class="si-points">+<%= item.weight %> pts</span>
+        </div>
+      <% }) %>
+    </div>
+    <a href="/profile/edit" class="btn btn-outline" style="margin-top:1rem">
+      <i class="fas fa-edit"></i> Fill Missing Details
+    </a>
+  </div>
+  <% } %>
+
+  <!-- WHAT IS COMPLETE -->
+  <div class="strength-section">
+    <h3>✅ Already completed</h3>
+    <div class="strength-list">
+      <% strength.completed.forEach(item => { %>
+        <div class="strength-item done-item">
+          <div class="si-left">
+            <i class="fas fa-circle-check" style="color:#00C853"></i>
+            <span><%= item.label %></span>
+          </div>
+          <span class="si-points done"><%= item.weight %> pts</span>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<style>
+.strength-card {
+  background:#fff; border:1px solid var(--border);
+  border-radius:var(--radius-lg); padding:2rem;
+  margin-bottom:1.5rem; box-shadow:var(--shadow-sm);
+}
+.strength-top { display:flex; gap:2rem; align-items:center; }
+.strength-circle-wrap { flex-shrink:0; }
+.strength-level { font-size:1.5rem; font-weight:800; margin-bottom:0.5rem; }
+.strength-desc { color:var(--text-soft); font-size:0.92rem; margin-bottom:1rem; line-height:1.6; }
+.strength-benefits { display:flex; flex-direction:column; gap:0.4rem; }
+.benefit-item { font-size:0.85rem; color:var(--text-soft); display:flex; align-items:center; gap:0.5rem; }
+.strength-section {
+  background:#fff; border:1px solid var(--border);
+  border-radius:var(--radius-lg); padding:1.5rem;
+  margin-bottom:1.2rem; box-shadow:var(--shadow-sm);
+}
+.strength-section h3 { font-size:1rem; font-weight:700; color:var(--text); margin-bottom:1rem; }
+.strength-list { display:flex; flex-direction:column; gap:0.5rem; }
+.strength-item {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:0.7rem 1rem; border-radius:8px; font-size:0.88rem;
+}
+.miss-item { background:rgba(239,68,68,0.05); border:1px solid rgba(239,68,68,0.15); }
+.done-item { background:rgba(0,200,83,0.05); border:1px solid rgba(0,200,83,0.12); }
+.si-left { display:flex; align-items:center; gap:0.6rem; color:var(--text); }
+.si-points { font-size:0.78rem; font-weight:700; color:#EF4444; background:rgba(239,68,68,0.1); padding:0.15rem 0.5rem; border-radius:50px; }
+.si-points.done { color:#00C853; background:rgba(0,200,83,0.1); }
+@media(max-width:600px) { .strength-top { flex-direction:column; align-items:center; text-align:center; } .strength-benefits { align-items:center; } }
+</style>
+
+<%- include('../partials/footer') %>

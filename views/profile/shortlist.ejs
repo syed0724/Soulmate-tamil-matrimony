@@ -1,0 +1,46 @@
+<%- include('../partials/header') %>
+
+<div class="page-wrapper">
+<div class="container">
+  <div class="section-header">
+    <h1>My <span class="text-gold">Shortlist</span></h1>
+    <p>Profiles you've saved for later</p>
+  </div>
+
+  <% if (profiles.length === 0) { %>
+    <div class="no-results">
+      <div style="font-size:3rem">⭐</div>
+      <h3>Your shortlist is empty</h3>
+      <p>Browse profiles and click "Add to Shortlist" to save them here.</p>
+      <a href="/search" class="btn btn-primary">Browse Profiles</a>
+    </div>
+  <% } else { %>
+    <div class="profiles-grid">
+      <% profiles.forEach(profile => { %>
+        <div class="profile-card">
+          <div class="profile-card-img">
+            <% if (profile.photo && profile.photo !== 'default.png') { %>
+              <img src="/images/<%= profile.photo %>" alt="<%= profile.full_name %>" />
+            <% } else { %>
+              <div class="default-avatar"><%= profile.gender === 'female' ? '👩' : '👨' %></div>
+            <% } %>
+            <span class="card-badge"><%= profile.profile_id %></span>
+          </div>
+          <div class="profile-card-body">
+            <h3><%= profile.full_name %></h3>
+            <p class="card-meta"><%= profile.age %> yrs &bull; <%= profile.city || '' %></p>
+            <p class="card-occ"><%= profile.occupation || 'N/A' %></p>
+            <div class="card-tags">
+              <% if (profile.religion) { %><span class="tag"><%= profile.religion %></span><% } %>
+              <% if (profile.caste) { %><span class="tag"><%= profile.caste.split('-')[0].trim() %></span><% } %>
+            </div>
+            <a href="/view/<%= profile.id %>" class="btn btn-sm btn-outline">View Profile</a>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,118 @@
+<%- include('partials/header') %>
+
+<div class="page-wrapper">
+<div class="container">
+  <div class="section-header">
+    <h1>Search <span class="text-gold">Profiles</span></h1>
+    <p>Find your perfect Tamil match</p>
+  </div>
+
+  <form action="/search" method="GET" class="filter-bar">
+    <div class="filter-row">
+      <div class="filter-group">
+        <label>Looking For</label>
+        <select name="gender">
+          <option value="">All</option>
+          <option value="female" <%= filters.gender === 'female' ? 'selected' : '' %>>Bride</option>
+          <option value="male" <%= filters.gender === 'male' ? 'selected' : '' %>>Groom</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Age From</label>
+        <select name="age_min">
+          <option value="">Any</option>
+          <% [21,23,25,27,30,33,35].forEach(a => { %>
+            <option value="<%= a %>" <%= filters.age_min == a ? 'selected' : '' %>><%= a %> yrs</option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Age To</label>
+        <select name="age_max">
+          <option value="">Any</option>
+          <% [25,28,30,33,35,40,45].forEach(a => { %>
+            <option value="<%= a %>" <%= filters.age_max == a ? 'selected' : '' %>><%= a %> yrs</option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Religion</label>
+        <select name="religion">
+          <option value="">All</option>
+          <% ['Hindu','Christian','Muslim','Other'].forEach(r => { %>
+            <option <%= filters.religion === r ? 'selected' : '' %>><%= r %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Location</label>
+        <input type="text" name="location" placeholder="City / State" value="<%= filters.location || '' %>" />
+      </div>
+      <div class="filter-group">
+        <label>&nbsp;</label>
+        <button type="submit" class="btn btn-primary">Search</button>
+      </div>
+    </div>
+  </form>
+
+  <div class="results-header">
+    <p><strong><%= profiles.length %></strong> profiles found
+    <% if (user) { %> — <span style="color:var(--gold)">Match scores shown based on your profile</span><% } %>
+    </p>
+  </div>
+
+  <% if (profiles.length === 0) { %>
+    <div class="no-results">
+      <div style="font-size:3rem">🔍</div>
+      <h3>No profiles found</h3>
+      <p>Try adjusting your search filters</p>
+      <a href="/search" class="btn btn-outline">Clear Filters</a>
+    </div>
+  <% } else { %>
+    <div class="profiles-grid">
+      <% profiles.forEach(profile => { %>
+        <div class="profile-card">
+          <div class="profile-card-img">
+            <% if (profile.photo && profile.photo !== 'default.png') { %>
+              <img src="/images/<%= profile.photo %>" alt="<%= profile.full_name %>"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+              <div class="default-avatar" style="display:none"><%= profile.gender === 'female' ? '👩' : '👨' %></div>
+            <% } else { %>
+              <div class="default-avatar"><%= profile.gender === 'female' ? '👩' : '👨' %></div>
+            <% } %>
+            <span class="card-badge"><%= profile.profile_id %></span>
+            <% if (profile.is_premium) { %>
+              <span class="card-premium">⭐ Premium</span>
+            <% } %>
+            <% if (profile.matchScore) { %>
+              <div class="match-badge match-<%= profile.matchScore >= 80 ? 'high' : profile.matchScore >= 60 ? 'mid' : 'low' %>">
+                <%= profile.matchScore %>% Match
+              </div>
+            <% } %>
+          </div>
+          <div class="profile-card-body">
+            <h3><%= profile.full_name %></h3>
+            <p class="card-meta"><%= profile.age %> yrs &bull; <%= profile.height || 'N/A' %> &bull; <%= profile.city || '' %></p>
+            <p class="card-occ"><i class="fas fa-briefcase"></i> <%= profile.occupation || 'N/A' %></p>
+            <p class="card-edu"><i class="fas fa-graduation-cap"></i> <%= profile.education || 'N/A' %></p>
+            <div class="card-tags">
+              <% if (profile.religion) { %><span class="tag"><%= profile.religion %></span><% } %>
+              <% if (profile.caste) { %><span class="tag"><%= profile.caste.split('-')[0].trim() %></span><% } %>
+              <% if (profile.star) { %><span class="tag"><%= profile.star %></span><% } %>
+            </div>
+            <% if (profile.matchScore) { %>
+              <div class="match-bar-wrap">
+                <div class="match-bar-fill" style="width:<%= profile.matchScore %>%"></div>
+                <span class="match-bar-label"><%= profile.matchScore %>% Match</span>
+              </div>
+            <% } %>
+            <a href="/view/<%= profile.id %>" class="btn btn-sm btn-outline mt-1">View Profile</a>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+</div>
+
+<%- include('partials/footer') %>

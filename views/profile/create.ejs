@@ -1,0 +1,287 @@
+<%- include('../partials/header') %>
+
+<div class="page-wrapper">
+<div class="container">
+  <div class="section-header">
+    <h1>Create Your <span class="text-gold">Profile</span></h1>
+    <p>Fill in all details to get the best matches</p>
+  </div>
+
+  <form action="/profile/create" method="POST" enctype="multipart/form-data" class="profile-form">
+
+    <!-- PERSONAL INFO -->
+    <div class="form-section">
+      <h3 class="form-section-title"><i class="fas fa-user"></i> Personal Information</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" name="full_name" required placeholder="As per documents" />
+        </div>
+        <div class="form-group">
+          <label>Date of Birth *</label>
+          <input type="date" name="date_of_birth" required />
+        </div>
+        <div class="form-group">
+          <label>Height</label>
+          <select name="height">
+            <option value="">Select</option>
+            <option>4.8</option><option>4.9</option><option>4.10</option><option>4.11</option>
+            <option>5.0</option><option>5.1</option><option>5.2</option><option>5.3</option>
+            <option>5.4</option><option>5.5</option><option>5.6</option><option>5.7</option>
+            <option>5.8</option><option>5.9</option><option>5.10</option><option>5.11</option>
+            <option>6.0</option><option>6.1</option><option>6.2</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Weight (kg)</label>
+          <input type="text" name="weight" placeholder="e.g. 60 kg" />
+        </div>
+        <div class="form-group">
+          <label>Complexion</label>
+          <select name="complexion">
+            <option value="">Select</option>
+            <option>Very Fair</option><option>Fair</option><option>Wheatish</option>
+            <option>Wheatish Brown</option><option>Dark</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Blood Group</label>
+          <select name="blood_group">
+            <option value="">Select</option>
+            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Marital Status</label>
+          <select name="marital_status">
+            <option value="never_married">Never Married</option>
+            <option value="divorced">Divorced</option>
+            <option value="widowed">Widowed</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Profile Photo</label>
+          <input type="file" name="photo" accept="image/*" />
+        </div>
+      </div>
+    </div>
+
+    <!-- LOCATION -->
+    <div class="form-section">
+      <h3 class="form-section-title"><i class="fas fa-map-marker-alt"></i> Location</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>City *</label>
+          <input type="text" name="city" required placeholder="e.g. Chennai" />
+        </div>
+        <div class="form-group">
+          <label>State *</label>
+          <select name="state" required>
+            <option value="">Select State</option>
+            <option>Tamil Nadu</option><option>Kerala</option><option>Karnataka</option>
+            <option>Andhra Pradesh</option><option>Telangana</option><option>Maharashtra</option>
+            <option>Delhi</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Country</label>
+          <select name="country">
+            <option>India</option><option>Singapore</option><option>Malaysia</option>
+            <option>USA</option><option>UK</option><option>Canada</option>
+            <option>Australia</option><option>UAE</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- RELIGION -->
+    <div class="form-section">
+      <h3 class="form-section-title"><i class="fas fa-pray"></i> Religion & Horoscope</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Religion *</label>
+          <select name="religion" required>
+            <option>Hindu</option><option>Christian</option><option>Muslim</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Caste</label>
+          <select name="caste">
+            <option value="">Select Caste</option>
+            <option>Brahmin - Iyer</option><option>Brahmin - Iyengar</option>
+            <option>Gounder</option><option>Mudaliar</option><option>Pillai - Vellalar</option>
+            <option>Nadar</option><option>Thevar</option><option>Naicker</option>
+            <option>Chettiar</option><option>Yadavar</option><option>Udayar</option>
+            <option>Christian - RC</option><option>Christian - CSI</option>
+            <option>Muslim</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Sub Caste</label>
+          <input type="text" name="sub_caste" placeholder="Optional" />
+        </div>
+        <div class="form-group">
+          <label>Gothram</label>
+          <input type="text" name="gothram" placeholder="Optional" />
+        </div>
+        <div class="form-group">
+          <label>Star (Natchathiram)</label>
+          <select name="star">
+            <option value="">Select Star</option>
+            <option>Ashwini</option><option>Bharani</option><option>Karthikai</option>
+            <option>Rohini</option><option>Mirugasirisham</option><option>Thiruvaathirai</option>
+            <option>Punarpoosam</option><option>Poosam</option><option>Ayilyam</option>
+            <option>Magam</option><option>Pooram</option><option>Uthiram</option>
+            <option>Hastham</option><option>Chittirai</option><option>Swaathi</option>
+            <option>Visaagam</option><option>Anusham</option><option>Kettai</option>
+            <option>Moolam</option><option>Pooradam</option><option>Uthiradam</option>
+            <option>Thiruvonam</option><option>Avittam</option><option>Sadhayam</option>
+            <option>Poorattathi</option><option>Uthirattathi</option><option>Revathi</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Raasi (Moon Sign)</label>
+          <select name="raasi">
+            <option value="">Select Raasi</option>
+            <option>Mesham</option><option>Rishabam</option><option>Midunam</option>
+            <option>Kadagam</option><option>Simham</option><option>Kanni</option>
+            <option>Thulam</option><option>Viruchigam</option><option>Dhanusu</option>
+            <option>Makaram</option><option>Kumbam</option><option>Meenam</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Dosham</label>
+          <select name="dosham">
+            <option value="No">No</option>
+            <option value="Yes">Yes</option>
+            <option value="Dont Know">Don't Know</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- EDUCATION & CAREER -->
+    <div class="form-section">
+      <h3 class="form-section-title"><i class="fas fa-graduation-cap"></i> Education & Career</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Education *</label>
+          <input type="text" name="education" required placeholder="e.g. B.Tech Computer Science" />
+        </div>
+        <div class="form-group">
+          <label>Occupation *</label>
+          <input type="text" name="occupation" required placeholder="e.g. Software Engineer" />
+        </div>
+        <div class="form-group">
+          <label>Company Name</label>
+          <input type="text" name="company_name" placeholder="e.g. TCS, Infosys" />
+        </div>
+        <div class="form-group">
+          <label>Annual Income</label>
+          <select name="annual_income">
+            <option value="">Select</option>
+            <option>Below 3 Lakhs</option><option>3-5 Lakhs</option>
+            <option>5-8 Lakhs</option><option>8-12 Lakhs</option>
+            <option>12-20 Lakhs</option><option>20-30 Lakhs</option>
+            <option>30+ Lakhs</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Work Location</label>
+          <input type="text" name="work_location" placeholder="e.g. Chennai, Singapore" />
+        </div>
+      </div>
+    </div>
+
+    <!-- FAMILY INFO -->
+    <div class="form-section">
+      <h3 class="form-section-title"><i class="fas fa-home"></i> Family Information</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Father's Name</label>
+          <input type="text" name="father_name" placeholder="Father's full name" />
+        </div>
+        <div class="form-group">
+          <label>Father's Occupation</label>
+          <input type="text" name="father_occupation" placeholder="e.g. Retired Government" />
+        </div>
+        <div class="form-group">
+          <label>Mother's Name</label>
+          <input type="text" name="mother_name" placeholder="Mother's full name" />
+        </div>
+        <div class="form-group">
+          <label>Mother's Occupation</label>
+          <input type="text" name="mother_occupation" placeholder="e.g. Homemaker" />
+        </div>
+        <div class="form-group">
+          <label>Siblings</label>
+          <input type="text" name="siblings" placeholder="e.g. 1 Brother, 1 Sister" />
+        </div>
+        <div class="form-group">
+          <label>Native Place</label>
+          <input type="text" name="native_place" placeholder="e.g. Thanjavur" />
+        </div>
+        <div class="form-group">
+          <label>Family Type</label>
+          <select name="family_type">
+            <option>Nuclear</option><option>Joint</option><option>Extended</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Family Status</label>
+          <select name="family_status">
+            <option>Middle Class</option><option>Upper Middle Class</option>
+            <option>Rich</option><option>Affluent</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT & PREFERENCES -->
+    <div class="form-section">
+      <h3 class="form-section-title"><i class="fas fa-heart"></i> About Me & Partner Preferences</h3>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>About Me</label>
+          <textarea name="about_me" rows="4" placeholder="Write a brief description about yourself..."></textarea>
+        </div>
+        <div class="form-group full">
+          <label>Hobbies & Interests</label>
+          <input type="text" name="hobbies" placeholder="e.g. Reading, Cooking, Travel, Music" />
+        </div>
+        <div class="form-group">
+          <label>Preferred Partner Age (Min)</label>
+          <input type="number" name="pref_age_min" value="22" min="18" max="60" />
+        </div>
+        <div class="form-group">
+          <label>Preferred Partner Age (Max)</label>
+          <input type="number" name="pref_age_max" value="35" min="18" max="60" />
+        </div>
+        <div class="form-group">
+          <label>Preferred Education</label>
+          <input type="text" name="pref_education" placeholder="e.g. Graduate and above" />
+        </div>
+        <div class="form-group">
+          <label>Preferred Occupation</label>
+          <input type="text" name="pref_occupation" placeholder="e.g. Any profession" />
+        </div>
+        <div class="form-group">
+          <label>Preferred Location</label>
+          <input type="text" name="pref_location" placeholder="e.g. Chennai, Coimbatore" />
+        </div>
+        <div class="form-group">
+          <label>Preferred Caste</label>
+          <input type="text" name="pref_caste" placeholder="e.g. Any or specific caste" />
+        </div>
+      </div>
+    </div>
+
+    <div class="form-submit">
+      <button type="submit" class="btn btn-primary btn-lg">Save Profile</button>
+    </div>
+  </form>
+</div>
+</div>
+
+<%- include('../partials/footer') %>

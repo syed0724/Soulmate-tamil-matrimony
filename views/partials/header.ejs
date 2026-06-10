@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-brand">
+      <div class="brand-icon">🌸</div>
+      <div class="brand-text">
+        <span class="brand-eng">SOULMATE</span>
+        <span class="brand-tamil">சோல்மேட்</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="/search"><i class="fas fa-search"></i> Search</a></li>
+      <% if (user) { %>
+        <li><a href="/profile/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+        <li><a href="/features/daily-matches"><i class="fas fa-bullseye"></i> Daily Matches</a></li>
+        <li><a href="/chat"><i class="fas fa-comments"></i> Chat</a></li>
+        <li><a href="/profile/interests"><i class="fas fa-heart"></i> Interests</a></li>
+        <li><a href="/features/strength"><i class="fas fa-chart-bar"></i> Strength</a></li>
+        <li><a href="/auth/logout" class="btn-nav-outline">Logout</a></li>
+      <% } else { %>
+        <li><a href="/auth/login"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+        <li><a href="/auth/register" class="btn-nav">Register Free</a></li>
+      <% } %>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<% if (success && success.length > 0) { %>
+  <div class="flash flash-success"><i class="fas fa-check-circle"></i> <%= success[0] %></div>
+<% } %>
+<% if (error && error.length > 0) { %>
+  <div class="flash flash-error"><i class="fas fa-exclamation-circle"></i> <%= error[0] %></div>
+<% } %>

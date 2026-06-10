@@ -1,0 +1,39 @@
+<%- include('../partials/header') %>
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-logo">✨</div>
+      <h2>Create Account</h2>
+      <p>Join thousands of Tamil families on Soulmate</p>
+    </div>
+    <form action="/auth/register" method="POST" class="auth-form">
+      <div class="form-group">
+        <label><i class="fas fa-user"></i> Full Name</label>
+        <input type="text" name="name" placeholder="Enter your full name" required/>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-envelope"></i> Email Address</label>
+        <input type="email" name="email" placeholder="Enter your email" required/>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-venus-mars"></i> Gender</label>
+        <select name="gender" required>
+          <option value="">Select Gender</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-lock"></i> Password</label>
+        <input type="password" name="password" placeholder="Minimum 6 characters" required/>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-lock"></i> Confirm Password</label>
+        <input type="password" name="confirm_password" placeholder="Re-enter password" required/>
+      </div>
+      <button type="submit" class="btn btn-primary w-full btn-lg">✨ Create Account</button>
+      <p class="auth-switch">Already have an account? <a href="/auth/login">Login here</a></p>
+    </form>
+  </div>
+</div>
+<%- include('../partials/footer') %>

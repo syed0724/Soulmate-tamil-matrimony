@@ -1,0 +1,253 @@
+<%- include('../partials/header') %>
+
+<div class="page-wrapper">
+<div class="container">
+  <div class="section-header">
+    <h1>Edit Your <span class="text-gold">Profile</span></h1>
+    <p>Update your details anytime</p>
+  </div>
+
+  <form action="/profile/edit" method="POST" enctype="multipart/form-data" class="profile-form">
+
+    <div class="form-section">
+      <h3 class="form-section-title"><i class="fas fa-user"></i> Personal Information</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" name="full_name" value="<%= profile.full_name %>" required />
+        </div>
+        <div class="form-group">
+          <label>Date of Birth *</label>
+          <input type="date" name="date_of_birth" value="<%= profile.date_of_birth ? profile.date_of_birth.toISOString().split('T')[0] : '' %>" required />
+        </div>
+        <div class="form-group">
+          <label>Height</label>
+          <input type="text" name="height" value="<%= profile.height || '' %>" placeholder="e.g. 5.6" />
+        </div>
+        <div class="form-group">
+          <label>Weight (kg)</label>
+          <input type="text" name="weight" value="<%= profile.weight || '' %>" placeholder="e.g. 60 kg" />
+        </div>
+        <div class="form-group">
+          <label>Complexion</label>
+          <select name="complexion">
+            <% ['Very Fair','Fair','Wheatish','Wheatish Brown','Dark'].forEach(c => { %>
+              <option <%= profile.complexion === c ? 'selected' : '' %>><%= c %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Blood Group</label>
+          <select name="blood_group">
+            <% ['A+','A-','B+','B-','AB+','AB-','O+','O-'].forEach(b => { %>
+              <option <%= profile.blood_group === b ? 'selected' : '' %>><%= b %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Marital Status</label>
+          <select name="marital_status">
+            <option value="never_married" <%= profile.marital_status === 'never_married' ? 'selected' : '' %>>Never Married</option>
+            <option value="divorced" <%= profile.marital_status === 'divorced' ? 'selected' : '' %>>Divorced</option>
+            <option value="widowed" <%= profile.marital_status === 'widowed' ? 'selected' : '' %>>Widowed</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Update Photo</label>
+          <input type="file" name="photo" accept="image/*" />
+          <small>Leave blank to keep current photo</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3 class="form-section-title"><i class="fas fa-map-marker-alt"></i> Location</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>City *</label>
+          <input type="text" name="city" value="<%= profile.city || '' %>" required />
+        </div>
+        <div class="form-group">
+          <label>State *</label>
+          <select name="state" required>
+            <% ['Tamil Nadu','Kerala','Karnataka','Andhra Pradesh','Telangana','Maharashtra','Delhi','Other'].forEach(s => { %>
+              <option <%= profile.state === s ? 'selected' : '' %>><%= s %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Country</label>
+          <select name="country">
+            <% ['India','Singapore','Malaysia','USA','UK','Canada','Australia','UAE','Other'].forEach(c => { %>
+              <option <%= profile.country === c ? 'selected' : '' %>><%= c %></option>
+            <% }) %>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3 class="form-section-title"><i class="fas fa-pray"></i> Religion & Horoscope</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Religion</label>
+          <select name="religion">
+            <% ['Hindu','Christian','Muslim','Other'].forEach(r => { %>
+              <option <%= profile.religion === r ? 'selected' : '' %>><%= r %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Caste</label>
+          <input type="text" name="caste" value="<%= profile.caste || '' %>" />
+        </div>
+        <div class="form-group">
+          <label>Sub Caste</label>
+          <input type="text" name="sub_caste" value="<%= profile.sub_caste || '' %>" />
+        </div>
+        <div class="form-group">
+          <label>Gothram</label>
+          <input type="text" name="gothram" value="<%= profile.gothram || '' %>" />
+        </div>
+        <div class="form-group">
+          <label>Star</label>
+          <input type="text" name="star" value="<%= profile.star || '' %>" />
+        </div>
+        <div class="form-group">
+          <label>Raasi</label>
+          <input type="text" name="raasi" value="<%= profile.raasi || '' %>" />
+        </div>
+        <div class="form-group">
+          <label>Dosham</label>
+          <select name="dosham">
+            <option <%= profile.dosham === 'No' ? 'selected' : '' %>>No</option>
+            <option <%= profile.dosham === 'Yes' ? 'selected' : '' %>>Yes</option>
+            <option value="Dont Know" <%= profile.dosham === 'Dont Know' ? 'selected' : '' %>>Don't Know</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3 class="form-section-title"><i class="fas fa-graduation-cap"></i> Education & Career</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Education</label>
+          <input type="text" name="education" value="<%= profile.education || '' %>" />
+        </div>
+        <div class="form-group">
+          <label>Occupation</label>
+          <input type="text" name="occupation" value="<%= profile.occupation || '' %>" />
+        </div>
+        <div class="form-group">
+          <label>Company Name</label>
+          <input type="text" name="company_name" value="<%= profile.company_name || '' %>" />
+        </div>
+        <div class="form-group">
+          <label>Annual Income</label>
+          <select name="annual_income">
+            <% ['Below 3 Lakhs','3-5 Lakhs','5-8 Lakhs','8-12 Lakhs','12-20 Lakhs','20-30 Lakhs','30+ Lakhs'].forEach(i => { %>
+              <option <%= profile.annual_income === i ? 'selected' : '' %>><%= i %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Work Location</label>
+          <input type="text" name="work_location" value="<%= profile.work_location || '' %>" />
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3 class="form-section-title"><i class="fas fa-home"></i> Family Information</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Father's Name</label>
+          <input type="text" name="father_name" value="<%= profile.father_name || '' %>" />
+        </div>
+        <div class="form-group">
+          <label>Father's Occupation</label>
+          <input type="text" name="father_occupation" value="<%= profile.father_occupation || '' %>" />
+        </div>
+        <div class="form-group">
+          <label>Mother's Name</label>
+          <input type="text" name="mother_name" value="<%= profile.mother_name || '' %>" />
+        </div>
+        <div class="form-group">
+          <label>Mother's Occupation</label>
+          <input type="text" name="mother_occupation" value="<%= profile.mother_occupation || '' %>" />
+        </div>
+        <div class="form-group">
+          <label>Siblings</label>
+          <input type="text" name="siblings" value="<%= profile.siblings || '' %>" />
+        </div>
+        <div class="form-group">
+          <label>Native Place</label>
+          <input type="text" name="native_place" value="<%= profile.native_place || '' %>" />
+        </div>
+        <div class="form-group">
+          <label>Family Type</label>
+          <select name="family_type">
+            <% ['Nuclear','Joint','Extended'].forEach(f => { %>
+              <option <%= profile.family_type === f ? 'selected' : '' %>><%= f %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Family Status</label>
+          <select name="family_status">
+            <% ['Middle Class','Upper Middle Class','Rich','Affluent'].forEach(f => { %>
+              <option <%= profile.family_status === f ? 'selected' : '' %>><%= f %></option>
+            <% }) %>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3 class="form-section-title"><i class="fas fa-heart"></i> About Me & Preferences</h3>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>About Me</label>
+          <textarea name="about_me" rows="4"><%= profile.about_me || '' %></textarea>
+        </div>
+        <div class="form-group full">
+          <label>Hobbies</label>
+          <input type="text" name="hobbies" value="<%= profile.hobbies || '' %>" />
+        </div>
+        <div class="form-group">
+          <label>Pref. Age Min</label>
+          <input type="number" name="pref_age_min" value="<%= profile.pref_age_min || 22 %>" />
+        </div>
+        <div class="form-group">
+          <label>Pref. Age Max</label>
+          <input type="number" name="pref_age_max" value="<%= profile.pref_age_max || 35 %>" />
+        </div>
+        <div class="form-group">
+          <label>Pref. Education</label>
+          <input type="text" name="pref_education" value="<%= profile.pref_education || '' %>" />
+        </div>
+        <div class="form-group">
+          <label>Pref. Occupation</label>
+          <input type="text" name="pref_occupation" value="<%= profile.pref_occupation || '' %>" />
+        </div>
+        <div class="form-group">
+          <label>Pref. Location</label>
+          <input type="text" name="pref_location" value="<%= profile.pref_location || '' %>" />
+        </div>
+        <div class="form-group">
+          <label>Pref. Caste</label>
+          <input type="text" name="pref_caste" value="<%= profile.pref_caste || '' %>" />
+        </div>
+      </div>
+    </div>
+
+    <div class="form-submit">
+      <a href="/profile/dashboard" class="btn btn-outline">Cancel</a>
+      <button type="submit" class="btn btn-primary btn-lg">Update Profile</button>
+    </div>
+  </form>
+</div>
+</div>
+
+<%- include('../partials/footer') %>

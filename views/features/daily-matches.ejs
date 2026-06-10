@@ -1,0 +1,159 @@
+<%- include('../partials/header') %>
+
+<div class="page-wrapper">
+<div class="container">
+
+  <div class="section-header">
+    <h1>🎯 Daily <span class="text-grad">Matches</span></h1>
+    <p><%= today %> · 3 fresh profiles selected just for you</p>
+  </div>
+
+  <!-- TIMER -->
+  <div class="daily-timer">
+    <i class="fas fa-clock" style="color:var(--pink)"></i>
+    <span>Next refresh in <strong><%= hoursLeft %> hours</strong> — new matches every day at midnight</span>
+  </div>
+
+  <!-- PROFILE STRENGTH PROMPT -->
+  <% if (strength.percent < 70) { %>
+  <div class="strength-prompt">
+    <div class="sp-left">
+      <div class="sp-bar-wrap">
+        <div class="sp-bar-fill" style="width:<%= strength.percent %>%"></div>
+      </div>
+      <span>Profile strength: <strong><%= strength.percent %>%</strong></span>
+    </div>
+    <a href="/features/strength" class="btn btn-sm btn-outline">
+      Boost Profile →
+    </a>
+  </div>
+  <% } %>
+
+  <!-- DAILY MATCH CARDS -->
+  <% if (matches.length === 0) { %>
+    <div class="no-results">
+      <div style="font-size:3rem">🎯</div>
+      <h3>No matches found for today</h3>
+      <p>Complete your profile details to get daily match suggestions</p>
+      <a href="/profile/edit" class="btn btn-primary" style="margin-top:1rem">Complete Profile</a>
+    </div>
+  <% } else { %>
+    <div class="daily-matches-grid">
+      <% matches.forEach((match, idx) => { %>
+        <div class="daily-match-card">
+          <div class="dmc-rank">#<%= idx + 1 %> Today's Pick</div>
+          <div class="dmc-photo">
+            <% if (match.photo && match.photo !== 'default.png') { %>
+              <img src="/images/<%= match.photo.replace('.svg','.jpg') %>" alt="<%= match.full_name %>"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+              <div class="default-avatar" style="display:none;height:280px"><%= match.gender==='female'?'👩':'👨' %></div>
+            <% } else { %>
+              <div class="default-avatar" style="height:280px"><%= match.gender==='female'?'👩':'👨' %></div>
+            <% } %>
+            <div class="dmc-score-badge match-<%= match.matchScore>=80?'high':match.matchScore>=60?'mid':'low' %>">
+              <%= match.matchScore %>% Match
+            </div>
+          </div>
+          <div class="dmc-body">
+            <h3><%= match.full_name %></h3>
+            <p class="dmc-meta"><%= match.age %> yrs · <%= match.height||'N/A' %> · <%= match.city||'India' %></p>
+            <p class="dmc-occ"><i class="fas fa-briefcase"></i> <%= match.occupation||'N/A' %></p>
+            <p class="dmc-edu"><i class="fas fa-graduation-cap"></i> <%= match.education||'N/A' %></p>
+            <div class="card-tags" style="margin:0.6rem 0">
+              <%if(match.religion){%><span class="tag"><%= match.religion %></span><%}%>
+              <%if(match.caste){%><span class="tag"><%= match.caste.split('-')[0].trim() %></span><%}%>
+              <%if(match.star){%><span class="tag"><%= match.star %></span><%}%>
+            </div>
+            <!-- Compatibility breakdown -->
+            <div class="match-bar-wrap" style="margin-bottom:0.3rem">
+              <div class="match-bar-fill" style="width:<%= match.matchScore %>%"></div>
+            </div>
+            <span class="match-bar-label"><%= match.matchScore %>% Compatibility</span>
+            <div class="dmc-actions">
+              <a href="/view/<%= match.id %>" class="btn btn-outline btn-sm">View Profile</a>
+              <button class="btn btn-primary btn-sm" onclick="sendInterest(<%= match.user_id %>, this)">
+                💌 Send Interest
+              </button>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+
+  <div class="center-btn" style="margin-top:2rem">
+    <a href="/search?gender=<%= user.gender==='male'?'female':'male' %>" class="btn btn-outline btn-lg">
+      Browse All Profiles →
+    </a>
+  </div>
+
+</div>
+</div>
+
+<style>
+.daily-timer {
+  display:flex; align-items:center; gap:0.6rem;
+  background:#fff; border:1px solid var(--border); border-radius:50px;
+  padding:0.6rem 1.2rem; font-size:0.85rem; color:var(--text-soft);
+  margin-bottom:1.5rem; width:fit-content;
+}
+.strength-prompt {
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  background:linear-gradient(135deg,rgba(233,30,140,0.06),rgba(124,58,237,0.06));
+  border:1px solid rgba(233,30,140,0.2); border-radius:var(--radius);
+  padding:1rem 1.5rem; margin-bottom:1.5rem;
+}
+.sp-left { display:flex; flex-direction:column; gap:0.4rem; flex:1; font-size:0.85rem; color:var(--text-soft); }
+.sp-bar-wrap { height:6px; background:#F3F4F6; border-radius:50px; overflow:hidden; }
+.sp-bar-fill { height:100%; border-radius:50px; background:var(--grad-btn); }
+.daily-matches-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+.daily-match-card {
+  background:#fff; border:1px solid var(--border);
+  border-radius:var(--radius-lg); overflow:hidden;
+  box-shadow:var(--shadow-sm); transition:all 0.3s;
+  position:relative;
+}
+.daily-match-card:hover { transform:translateY(-5px); box-shadow:var(--shadow-lg); }
+.dmc-rank {
+  position:absolute; top:12px; left:12px; z-index:3;
+  background:var(--grad-btn); color:#fff;
+  font-size:0.68rem; font-weight:700; padding:0.25rem 0.7rem;
+  border-radius:50px; letter-spacing:0.05em;
+}
+.dmc-photo { position:relative; overflow:hidden; }
+.dmc-photo img { width:100%; height:280px; object-fit:cover; object-position:top; display:block; }
+.dmc-photo::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:80px;
+  background:linear-gradient(transparent,rgba(0,0,0,0.5)); pointer-events:none;
+}
+.dmc-score-badge {
+  position:absolute; bottom:12px; right:12px; z-index:2;
+  font-size:0.72rem; font-weight:700; padding:0.3rem 0.7rem;
+  border-radius:50px; backdrop-filter:blur(6px);
+}
+.dmc-body { padding:1.2rem 1.4rem; }
+.dmc-body h3 { font-size:1.1rem; font-weight:700; color:var(--text); margin-bottom:0.25rem; }
+.dmc-meta { font-size:0.8rem; color:var(--text-soft); margin-bottom:0.2rem; }
+.dmc-occ  { font-size:0.83rem; font-weight:600; color:var(--pink); margin-bottom:0.2rem; }
+.dmc-edu  { font-size:0.8rem; color:var(--text-soft); margin-bottom:0.2rem; }
+.dmc-actions { display:flex; gap:0.6rem; margin-top:1rem; }
+.dmc-actions .btn { flex:1; justify-content:center; }
+@media(max-width:900px){ .daily-matches-grid { grid-template-columns:1fr 1fr; } }
+@media(max-width:600px){ .daily-matches-grid { grid-template-columns:1fr; } }
+</style>
+
+<script>
+async function sendInterest(userId, btn) {
+  btn.disabled = true;
+  const res = await fetch('/interest/send', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ receiver_id: userId, message: 'I found you in today\'s daily matches!' })
+  });
+  const data = await res.json();
+  btn.textContent = data.success ? '✓ Interest Sent' : data.msg;
+  btn.style.opacity = '0.7';
+}
+</script>
+
+<%- include('../partials/footer') %>
